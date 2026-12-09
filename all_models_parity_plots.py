@@ -72,7 +72,7 @@ def _plot_single_parity(ax, train_csv, test_csv, text, gridsize=60):
     )
 
 
-def plot_model_grid(base_dir="models", save_path="plots/all_models_parity_grid.png"):
+def plot_model_grid(base_dir="models", save_path="analysis/plots/all_models_parity_grid.png"):
     """
     Plots the 2x2 grid of parity plots for the four progressively augmented
     statistical-moment models:
@@ -83,7 +83,7 @@ def plot_model_grid(base_dir="models", save_path="plots/all_models_parity_grid.p
     """
     models = [
         # Row 1
-        ("alpha_dg_model", r"(i) $\alpha$ only"),
+        ("alpha_dF_model", r"(i) $\alpha$ only"),
         ("alpha_AB_H_K_dF_model", r"(ii) $\alpha$, $\{\mathbb{E}[\cdot]\}$"),
 
         # Row 2
@@ -114,5 +114,5 @@ def plot_model_grid(base_dir="models", save_path="plots/all_models_parity_grid.p
 if __name__ == "__main__":
     plot_model_grid(
         base_dir="models",
-        save_path="plots/all_models_parity_grid.png"
+        save_path="analysis/plots/all_models_parity_grid.png"
     )

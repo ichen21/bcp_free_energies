@@ -1,0 +1,548 @@
+{
+  "full_test": {
+    "n_subset": 352000,
+    "exact_grouped_shap_mean_abs": {
+      "AB": 0.16003531290180192,
+      "stdAB": 0.019920850559416444,
+      "H": 0.49777219948551554,
+      "stdH": 0.04042729153775768,
+      "K": 0.021459767971432675,
+      "stdK": 0.007421823578027893,
+      "alpha": 1.120327504951941
+    },
+    "exact_grouped_shap_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ],
+    "mean_abs_gradient": {
+      "AB": 0.019025487825274467,
+      "stdAB": 0.009100412018597126,
+      "H": 0.016705160960555077,
+      "stdH": 0.012486975640058517,
+      "K": 0.011321085505187511,
+      "stdK": 0.008685190230607986,
+      "alpha": 0.7617344260215759
+    },
+    "gradient_rank": [
+      "alpha",
+      "AB",
+      "H",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ],
+    "grouped_permutation_importance": {
+      "AB": {
+        "delta_MSE_mean": 0.20216235890984535,
+        "delta_MSE_std": 0.005063399211132179
+      },
+      "stdAB": {
+        "delta_MSE_mean": 0.0049977681289116544,
+        "delta_MSE_std": 8.941674932434636e-05
+      },
+      "H": {
+        "delta_MSE_mean": 1.0796187755962212,
+        "delta_MSE_std": 0.0056692643095071805
+      },
+      "stdH": {
+        "delta_MSE_mean": 0.023572436223427456,
+        "delta_MSE_std": 0.0003016703631093094
+      },
+      "K": {
+        "delta_MSE_mean": 0.011095888291796049,
+        "delta_MSE_std": 0.00027962029700108986
+      },
+      "stdK": {
+        "delta_MSE_mean": 0.0025129994998375573,
+        "delta_MSE_std": 8.941457154609455e-05
+      },
+      "alpha": {
+        "delta_MSE_mean": 3.8669541714092097,
+        "delta_MSE_std": 0.019533233966050254
+      }
+    },
+    "permutation_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ]
+  },
+  "rho_3": {
+    "n_subset": 176000,
+    "exact_grouped_shap_mean_abs": {
+      "AB": 0.1524530369807589,
+      "stdAB": 0.017763682199209315,
+      "H": 0.37501050870000563,
+      "stdH": 0.04275246451642595,
+      "K": 0.033273649593031016,
+      "stdK": 0.00842730730670871,
+      "alpha": 1.02435830760668
+    },
+    "exact_grouped_shap_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ],
+    "mean_abs_gradient": {
+      "AB": 0.018785886466503143,
+      "stdAB": 0.008400476537644863,
+      "H": 0.01751646213233471,
+      "stdH": 0.01211569830775261,
+      "K": 0.009660191833972931,
+      "stdK": 0.0073501779697835445,
+      "alpha": 0.5111079812049866
+    },
+    "gradient_rank": [
+      "alpha",
+      "AB",
+      "H",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ],
+    "grouped_permutation_importance": {
+      "AB": {
+        "delta_MSE_mean": 0.10816468670964241,
+        "delta_MSE_std": 0.0016336761907553184
+      },
+      "stdAB": {
+        "delta_MSE_mean": 0.004371297545731068,
+        "delta_MSE_std": 0.0001760799205666093
+      },
+      "H": {
+        "delta_MSE_mean": 0.5733643906811873,
+        "delta_MSE_std": 0.004678811200374455
+      },
+      "stdH": {
+        "delta_MSE_mean": 0.03855927040179571,
+        "delta_MSE_std": 0.0010564054456553605
+      },
+      "K": {
+        "delta_MSE_mean": 0.01988692581653595,
+        "delta_MSE_std": 0.0006807746660218268
+      },
+      "stdK": {
+        "delta_MSE_mean": 0.0030862356846531234,
+        "delta_MSE_std": 8.240916234218213e-05
+      },
+      "alpha": {
+        "delta_MSE_mean": 3.451828930526972,
+        "delta_MSE_std": 0.008935305219097378
+      }
+    },
+    "permutation_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ]
+  },
+  "rho_5": {
+    "n_subset": 176000,
+    "exact_grouped_shap_mean_abs": {
+      "AB": 0.15616544634613394,
+      "stdAB": 0.02069559308521113,
+      "H": 0.32551365009176325,
+      "stdH": 0.0349340804714674,
+      "K": 0.00707576626292564,
+      "stdK": 0.00514237581350885,
+      "alpha": 1.1258338807150672
+    },
+    "exact_grouped_shap_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "stdAB",
+      "K",
+      "stdK"
+    ],
+    "mean_abs_gradient": {
+      "AB": 0.015282471664249897,
+      "stdAB": 0.008502908982336521,
+      "H": 0.013146663084626198,
+      "stdH": 0.007782096043229103,
+      "K": 0.008931287564337254,
+      "stdK": 0.007468722760677338,
+      "alpha": 0.9580767750740051
+    },
+    "gradient_rank": [
+      "alpha",
+      "AB",
+      "H",
+      "K",
+      "stdAB",
+      "stdH",
+      "stdK"
+    ],
+    "grouped_permutation_importance": {
+      "AB": {
+        "delta_MSE_mean": 0.23612844664603472,
+        "delta_MSE_std": 0.0025797971918220296
+      },
+      "stdAB": {
+        "delta_MSE_mean": 0.00445666816085577,
+        "delta_MSE_std": 0.00018149394604113255
+      },
+      "H": {
+        "delta_MSE_mean": 0.7902870150282979,
+        "delta_MSE_std": 0.0013299344797967723
+      },
+      "stdH": {
+        "delta_MSE_mean": 0.006166722935934861,
+        "delta_MSE_std": 0.00015524668148308632
+      },
+      "K": {
+        "delta_MSE_mean": 0.0012308455382784207,
+        "delta_MSE_std": 2.7918287270956032e-05
+      },
+      "stdK": {
+        "delta_MSE_mean": 0.001943349838256836,
+        "delta_MSE_std": 2.1997146900009243e-05
+      },
+      "alpha": {
+        "delta_MSE_mean": 3.905716416426003,
+        "delta_MSE_std": 0.03987951294990008
+      }
+    },
+    "permutation_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "stdAB",
+      "stdK",
+      "K"
+    ]
+  },
+  "weak_chiN_le_12": {
+    "n_subset": 112000,
+    "exact_grouped_shap_mean_abs": {
+      "AB": 0.17968528847469006,
+      "stdAB": 0.0340857395715128,
+      "H": 0.2992735795177135,
+      "stdH": 0.07607042776275189,
+      "K": 0.022903540960962955,
+      "stdK": 0.007652640098589588,
+      "alpha": 0.8313325896362695
+    },
+    "exact_grouped_shap_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "stdAB",
+      "K",
+      "stdK"
+    ],
+    "mean_abs_gradient": {
+      "AB": 0.01629370078444481,
+      "stdAB": 0.009008821099996567,
+      "H": 0.014573853462934494,
+      "stdH": 0.015213309787213802,
+      "K": 0.012843947857618332,
+      "stdK": 0.009931341744959354,
+      "alpha": 0.9179102778434753
+    },
+    "gradient_rank": [
+      "alpha",
+      "AB",
+      "stdH",
+      "H",
+      "K",
+      "stdK",
+      "stdAB"
+    ],
+    "grouped_permutation_importance": {
+      "AB": {
+        "delta_MSE_mean": 0.294039404951036,
+        "delta_MSE_std": 0.0017713836984742208
+      },
+      "stdAB": {
+        "delta_MSE_mean": 0.0037123492608467736,
+        "delta_MSE_std": 9.6350835318768e-05
+      },
+      "H": {
+        "delta_MSE_mean": 0.49362323340028524,
+        "delta_MSE_std": 0.005914244391405945
+      },
+      "stdH": {
+        "delta_MSE_mean": 0.06887452707936366,
+        "delta_MSE_std": 0.00012816278532110383
+      },
+      "K": {
+        "delta_MSE_mean": 0.021982147358357906,
+        "delta_MSE_std": 0.0010505766936372252
+      },
+      "stdK": {
+        "delta_MSE_mean": 0.0013746563345193863,
+        "delta_MSE_std": 0.00012554486228048896
+      },
+      "alpha": {
+        "delta_MSE_mean": 2.1679784522081413,
+        "delta_MSE_std": 0.004413721891986988
+      }
+    },
+    "permutation_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ]
+  },
+  "strong_chiN_ge_26": {
+    "n_subset": 128000,
+    "exact_grouped_shap_mean_abs": {
+      "AB": 0.1143659226988989,
+      "stdAB": 0.011334188457519288,
+      "H": 0.4758479044550941,
+      "stdH": 0.02555545873869033,
+      "K": 0.02931835942798191,
+      "stdK": 0.008025275576682317,
+      "alpha": 0.4888297915118081
+    },
+    "exact_grouped_shap_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "K",
+      "stdH",
+      "stdAB",
+      "stdK"
+    ],
+    "mean_abs_gradient": {
+      "AB": 0.019023792818188667,
+      "stdAB": 0.008287609554827213,
+      "H": 0.0192213524132967,
+      "stdH": 0.010251292958855629,
+      "K": 0.008964618667960167,
+      "stdK": 0.0064284163527190685,
+      "alpha": 0.4769464135169983
+    },
+    "gradient_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ],
+    "grouped_permutation_importance": {
+      "AB": {
+        "delta_MSE_mean": 0.044494108917812504,
+        "delta_MSE_std": 0.0004830694494104147
+      },
+      "stdAB": {
+        "delta_MSE_mean": 0.0025397008284926414,
+        "delta_MSE_std": 3.766977829518733e-05
+      },
+      "H": {
+        "delta_MSE_mean": 0.8131211974347631,
+        "delta_MSE_std": 0.011788579007608359
+      },
+      "stdH": {
+        "delta_MSE_mean": 0.0026221144944429398,
+        "delta_MSE_std": 7.246300113672192e-05
+      },
+      "K": {
+        "delta_MSE_mean": 0.007926702809830507,
+        "delta_MSE_std": 0.00012363718666785813
+      },
+      "stdK": {
+        "delta_MSE_mean": 0.00395342397193114,
+        "delta_MSE_std": 4.204033855935406e-05
+      },
+      "alpha": {
+        "delta_MSE_mean": 0.5123533584798375,
+        "delta_MSE_std": 0.0035618708342365453
+      }
+    },
+    "permutation_rank": [
+      "H",
+      "alpha",
+      "AB",
+      "K",
+      "stdK",
+      "stdH",
+      "stdAB"
+    ]
+  },
+  "symmetric_f05": {
+    "n_subset": 176000,
+    "exact_grouped_shap_mean_abs": {
+      "AB": 0.10461536417133568,
+      "stdAB": 0.013814790575370672,
+      "H": 0.523539755759325,
+      "stdH": 0.039216740059706295,
+      "K": 0.014879063465677597,
+      "stdK": 0.0045069253713761375,
+      "alpha": 1.0601048970290425
+    },
+    "exact_grouped_shap_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ],
+    "mean_abs_gradient": {
+      "AB": 0.010404524393379688,
+      "stdAB": 0.007296506781131029,
+      "H": 0.012988225556910038,
+      "stdH": 0.007784160785377026,
+      "K": 0.008675799705088139,
+      "stdK": 0.006198282819241285,
+      "alpha": 0.7779536843299866
+    },
+    "gradient_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "K",
+      "stdH",
+      "stdAB",
+      "stdK"
+    ],
+    "grouped_permutation_importance": {
+      "AB": {
+        "delta_MSE_mean": 0.12600699237858257,
+        "delta_MSE_std": 0.00022468368393342334
+      },
+      "stdAB": {
+        "delta_MSE_mean": 0.006706754521777232,
+        "delta_MSE_std": 1.850390832661712e-05
+      },
+      "H": {
+        "delta_MSE_mean": 1.1488480634676914,
+        "delta_MSE_std": 0.017040910382294244
+      },
+      "stdH": {
+        "delta_MSE_mean": 0.01870417268946767,
+        "delta_MSE_std": 0.0006887201102865025
+      },
+      "K": {
+        "delta_MSE_mean": 0.004775605940570434,
+        "delta_MSE_std": 0.0001509360902417372
+      },
+      "stdK": {
+        "delta_MSE_mean": 0.0016664823827644188,
+        "delta_MSE_std": 4.67819293670107e-06
+      },
+      "alpha": {
+        "delta_MSE_mean": 3.818475968359659,
+        "delta_MSE_std": 0.005781865093012625
+      }
+    },
+    "permutation_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "stdAB",
+      "K",
+      "stdK"
+    ]
+  },
+  "asymmetric": {
+    "n_subset": 176000,
+    "exact_grouped_shap_mean_abs": {
+      "AB": 0.20070759497890567,
+      "stdAB": 0.022673695536460384,
+      "H": 0.5210790198379275,
+      "stdH": 0.031123793709116096,
+      "K": 0.02517059355555079,
+      "stdK": 0.007389397663684951,
+      "alpha": 1.1307224023883131
+    },
+    "exact_grouped_shap_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ],
+    "mean_abs_gradient": {
+      "AB": 0.024330411106348038,
+      "stdAB": 0.010169937275350094,
+      "H": 0.019278736785054207,
+      "stdH": 0.015988420695066452,
+      "K": 0.013078141026198864,
+      "stdK": 0.010475444607436657,
+      "alpha": 0.7536265254020691
+    },
+    "gradient_rank": [
+      "alpha",
+      "AB",
+      "H",
+      "stdH",
+      "K",
+      "stdK",
+      "stdAB"
+    ],
+    "grouped_permutation_importance": {
+      "AB": {
+        "delta_MSE_mean": 0.21808606448272863,
+        "delta_MSE_std": 0.003713620270284779
+      },
+      "stdAB": {
+        "delta_MSE_mean": 0.003721206138531367,
+        "delta_MSE_std": 8.727351694680751e-05
+      },
+      "H": {
+        "delta_MSE_mean": 1.0008838729312022,
+        "delta_MSE_std": 0.0055748738059606595
+      },
+      "stdH": {
+        "delta_MSE_mean": 0.025353236123919487,
+        "delta_MSE_std": 0.0012129601230543878
+      },
+      "K": {
+        "delta_MSE_mean": 0.016344682003060978,
+        "delta_MSE_std": 0.0009265703741775112
+      },
+      "stdK": {
+        "delta_MSE_mean": 0.0033567591259876886,
+        "delta_MSE_std": 0.00014402102545126757
+      },
+      "alpha": {
+        "delta_MSE_mean": 3.777562872196237,
+        "delta_MSE_std": 0.015259313340294768
+      }
+    },
+    "permutation_rank": [
+      "alpha",
+      "H",
+      "AB",
+      "stdH",
+      "K",
+      "stdAB",
+      "stdK"
+    ]
+  }
+}

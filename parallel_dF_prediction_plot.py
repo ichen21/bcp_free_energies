@@ -1,4 +1,4 @@
-import os
+ï»¿import os
 import numpy as np
 import pandas as pd
 import tensorflow as tf
@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
 
 PREDICTIONS_CSV = os.path.join("datasets", "parallel_free_energy_predictions.csv")
-OUTPUT_PLOT     = "plots/parallel_free_energy_avg_predictions.png"
+OUTPUT_PLOT     = os.path.join("analysis", "plots", "parallel_free_energy_avg_predictions.png")
 
 def plot(start_index=0, smoothing_window=None):
     # Load predictions
@@ -17,7 +17,7 @@ def plot(start_index=0, smoothing_window=None):
         df = df.drop(columns=['chain'])
 
     n_chains, n_windows = df.shape
-    print(f"Loaded {n_chains} chains × {n_windows} windows")
+    print(f"Loaded {n_chains} chains Ã— {n_windows} windows")
 
     # Compute mean and standard error per window (column)
     means = df.mean(axis=0).values                          # (n_windows,)
@@ -36,14 +36,14 @@ def plot(start_index=0, smoothing_window=None):
         color='steelblue', linewidth=2, label='Mean prediction', alpha=1
     )
 
-    # ±2 SEM shaded region
+    # Â±2 SEM shaded region
     ax.fill_between(
         (x * 100)[start_index:],
         means[start_index:] - 2 * sems[start_index:],
         means[start_index:] + 2 * sems[start_index:],
         color='steelblue',
         alpha=0.3,
-        label='±2 SEM'
+        label='Â±2 SEM'
     )
 
     # Smoothed line (covers entire domain)
@@ -65,6 +65,7 @@ def plot(start_index=0, smoothing_window=None):
     ax.grid(True, alpha=0.3)
 
     plt.tight_layout()
+    os.makedirs(os.path.dirname(OUTPUT_PLOT), exist_ok=True)
     plt.savefig(OUTPUT_PLOT, dpi=300, bbox_inches='tight')
     print(f"Plot saved to {OUTPUT_PLOT}")
     plt.show()

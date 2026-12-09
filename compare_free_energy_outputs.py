@@ -1,3 +1,4 @@
+import os
 import numpy as np
 from utils import csv_to_array
 import matplotlib.pyplot as plt
@@ -50,7 +51,7 @@ def load_bf_predictions(dens_str, chain, alphas, z, N):
     
     for alpha in alphas:
         chi_n = z * alpha * N
-        bf_file = f"datasets/brute_force_dF/{dens_str}_{chain}/{alpha}_BFdG.csv"
+        bf_file = f"datasets/brute_force_dF/{dens_str}_{chain}/{alpha}_BFdF.csv"
         
         try:
             bf_data = csv_to_array(bf_file)
@@ -125,7 +126,8 @@ for idx, dataset in enumerate(datasets):
     ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("plots/free_energy_comparison_all_datasets.png", dpi=300)
+os.makedirs("analysis/plots", exist_ok=True)
+plt.savefig("analysis/plots/free_energy_comparison_all_datasets.png", dpi=300)
 # plt.show()
 
 print("Plotting complete!")

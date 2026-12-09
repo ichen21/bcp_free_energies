@@ -13,10 +13,10 @@ Np = 20  # Max chain length (padding length)
 
 PARAM_CONFIG = {
     'AB':    {'length': Np, 'type': 'vector'},
-    'H':     {'length': Np, 'type': 'vector'},
-    'K':     {'length': Np, 'type': 'vector'},
     'stdAB': {'length': Np, 'type': 'vector'},
+    'H':     {'length': Np, 'type': 'vector'},
     'stdH':  {'length': Np, 'type': 'vector'},
+    'K':     {'length': Np, 'type': 'vector'},
     'stdK':  {'length': Np, 'type': 'vector'},
     'alpha': {'length': 1,  'type': 'scalar'},
 }
@@ -52,9 +52,9 @@ PARAM_LABELS = {
     'alpha': r'$\alpha$',
 }
 
+# Strictly unseen test-set chain architectures (N in {14, 18})
 CHAINS = [
-    'A6B6', 'A9B3', 'A7B7', 'A9B5',
-    'A8B8', 'A10B6', 'A9B9', 'A14B4',
+    'A7B7', 'A9B5', 'A9B9', 'A14B4',
 ]
 DENSITIES = ['dens3', 'dens5']
 
@@ -118,7 +118,7 @@ def infer_chain_lengths(features: np.ndarray) -> np.ndarray:
 # DATASET LOADING
 # ============================================================================
 
-def load_chain_dataset(dens: str, chain: str) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+def load_chain_dataset(dens: str, chain: str) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
     Load one chain's full dataset from
         datasets/model_training/<dens>/<AxBy>_<tag>.csv
@@ -164,21 +164,23 @@ def load_chain_dataset(dens: str, chain: str) -> Tuple[np.ndarray, np.ndarray, n
         )
 
     chain_lengths = infer_chain_lengths(features)
+    alpha_vals = blocks['alpha'].flatten()
+    box_keys = np.array([f"{dens}/{chain}/{a:.6f}" for a in alpha_vals], dtype=object)
     print(f"  Loaded {n_samples} samples: {dens}/{chain}")
-    return features, targets, chain_lengths
+    return features, targets, chain_lengths, box_keys
 
 
 def load_all_data(
     densities: List[str] = DENSITIES,
     chains: List[str] = CHAINS,
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Concatenate all chains × densities into a single dataset."""
-    feats, tgts, lens = [], [], []
+    feats, tgts, lens, boxes = [], [], [], []
     for dens in densities:
         for chain in chains:
             try:
-                f, t, L = load_chain_dataset(dens, chain)
-                feats.append(f); tgts.append(t); lens.append(L)
+                f, t, L, b = load_chain_dataset(dens, chain)
+                feats.append(f); tgts.append(t); lens.append(L); boxes.append(b)
             except FileNotFoundError as e:
                 print(f"  Skipping {dens}/{chain}: {e}")
 
@@ -188,11 +190,12 @@ def load_all_data(
     features      = np.vstack(feats)
     targets       = np.vstack(tgts)
     chain_lengths = np.concatenate(lens)
+    box_keys      = np.concatenate(boxes)
 
-    print(f"\n  Total samples: {len(features)}")
+    print(f"\n  Total samples: {len(features)} across {len(np.unique(box_keys))} simulation boxes")
     print(f"  Chain length distribution: "
           f"{dict(zip(*np.unique(chain_lengths, return_counts=True)))}")
-    return features, targets, chain_lengths
+    return features, targets, chain_lengths, box_keys
 
 # ============================================================================
 # 1. GRADIENT ANALYSIS — ACROSS ENTIRE DATASET
@@ -221,55 +224,63 @@ def run_gradient_analysis(model: tf.keras.Model, save_dir: str):
     os.makedirs(save_dir, exist_ok=True)
 
     print("\nLoading full dataset for gradient analysis...")
-    features, targets, chain_lengths = load_all_data()
+    features, targets, chain_lengths, box_keys = load_all_data()
     n_samples = len(features)
 
-    print(f"\nComputing gradients for {n_samples} samples...")
+    unique_boxes, box_inv = np.unique(box_keys, return_inverse=True)
+    n_boxes = len(unique_boxes)
+    box_chain_lengths = np.array(
+        [chain_lengths[box_inv == k][0] for k in range(n_boxes)], dtype=int
+    )
+    print(f"\nComputing gradients for {n_samples} samples across {n_boxes} simulation boxes...")
     gradients = compute_input_gradients(model, features)
 
     vector_params = [p for p in PARAM_NAMES if PARAM_CONFIG[p]['type'] == 'vector']
 
-    # ---- Compute masked averages and standard deviations ----
+    # ---- Compute simulation-box-level means and standard errors of the mean (SEM) ----
     avg_grad = {}
-    avg_abs_grad = {}
-    std_grad = {}
-    std_abs_grad = {}
-    count_per_bead = {}
+    sem_grad = {}
+    box_count_per_bead = {}
 
     for param in vector_params:
         s = PARAM_SLICES[param]
         param_grads = gradients[:, s]
-        valid_mask = build_valid_mask_param(param, chain_lengths)
 
-        masked_grads = np.where(valid_mask, param_grads, np.nan)
-        masked_abs_grads = np.where(valid_mask, np.abs(param_grads), np.nan)
+        box_means = np.full((n_boxes, Np), np.nan, dtype=np.float64)
+        for k in range(n_boxes):
+            L_k = box_chain_lengths[k]
+            box_means[k, :L_k] = param_grads[box_inv == k, :L_k].mean(axis=0)
 
+        valid_boxes = np.sum(~np.isnan(box_means), axis=0)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", category=RuntimeWarning)
-            avg_grad[param] = np.nanmean(masked_grads, axis=0)
-            avg_abs_grad[param] = np.nanmean(masked_abs_grads, axis=0)
-            std_grad[param] = np.nanstd(masked_grads, axis=0, ddof=1)
-            std_abs_grad[param] = np.nanstd(masked_abs_grads, axis=0, ddof=1)
+            avg_grad[param] = np.nanmean(box_means, axis=0)
+            sem_grad[param] = np.nanstd(box_means, axis=0, ddof=1) / np.sqrt(
+                np.where(valid_boxes > 0, valid_boxes, np.nan)
+            )
 
-        count_per_bead[param] = valid_mask.sum(axis=0)
+        box_count_per_bead[param] = valid_boxes
 
-    # Alpha scalar
+    # Alpha scalar (box-level mean and SEM across all n_boxes)
     s_alpha = PARAM_SLICES['alpha']
-    alpha_grads = gradients[:, s_alpha].flatten()
-    alpha_avg_grad = np.mean(alpha_grads)
-    alpha_avg_abs_grad = np.mean(np.abs(alpha_grads))
-    alpha_std_abs_grad = np.std(np.abs(alpha_grads), ddof=1)
+    alpha_abs_grads = np.abs(gradients[:, s_alpha].flatten())
+    alpha_box_abs = np.array(
+        [alpha_abs_grads[box_inv == k].mean() for k in range(n_boxes)], dtype=np.float64
+    )
+    alpha_avg_abs_grad = float(np.mean(alpha_box_abs))
+    alpha_sem_abs_grad = float(np.std(alpha_box_abs, ddof=1) / np.sqrt(n_boxes))
 
-    # ---- Plot: Average Gradient per Bead with ±1σ error bars (2x3 grid) ----
+    # ---- Plot: Average Gradient per Bead with ±1 SEM (simulation-box level, 2x3 grid) ----
     fig, axes = plt.subplots(2, 3, figsize=(18, 10), sharey=True)
     axes_flat = axes.flatten()
+    plot_order = ['AB', 'H', 'K', 'stdAB', 'stdH', 'stdK']
 
-    for i, param in enumerate(vector_params):
+    for i, param in enumerate(plot_order):
         ax = axes_flat[i]
-        max_real = int(count_per_bead[param].nonzero()[0].max()) + 1 if count_per_bead[param].any() else Np
+        max_real = int(box_count_per_bead[param].nonzero()[0].max()) + 1 if box_count_per_bead[param].any() else Np
         beads = np.arange(max_real) + 1
         vals = avg_grad[param][:max_real]
-        errs = std_grad[param][:max_real]
+        errs = sem_grad[param][:max_real]
 
         ax.bar(beads, vals, yerr=errs, capsize=3, color='steelblue',
                alpha=0.7, edgecolor='black', linewidth=0.5,
@@ -291,13 +302,13 @@ def run_gradient_analysis(model: tf.keras.Model, save_dir: str):
     path = os.path.join(save_dir, "gradient_avg_full_dataset.png")
     plt.savefig(path, dpi=300, bbox_inches='tight')
     print(f"  ✓ Saved: {path}")
-    plt.show()
+    plt.close(fig)
 
-    # ---- Plot: Summary bar with ±1σ error bars ----
+    # ---- Plot: Summary bar with ±1 SEM (simulation-box level) ----
     fig, ax = plt.subplots(figsize=(10, 6))
 
     param_total_importance = []
-    param_total_std = []
+    param_total_sem = []
     labels_for_bar = []
 
     for param in PARAM_NAMES:
@@ -306,20 +317,23 @@ def run_gradient_analysis(model: tf.keras.Model, save_dir: str):
             s = PARAM_SLICES[param]
             abs_grads = np.abs(gradients[:, s])
 
-            # Per-sample: average |gradient| across valid beads only
+            # Per-sample: average |gradient| across valid beads only, then average per simulation box
             masked = np.where(valid_mask, abs_grads, np.nan)
             per_sample_mean = np.nanmean(masked, axis=1)
+            box_means = np.array(
+                [per_sample_mean[box_inv == k].mean() for k in range(n_boxes)], dtype=np.float64
+            )
 
-            param_total_importance.append(np.mean(per_sample_mean))
-            param_total_std.append(np.std(per_sample_mean, ddof=1))
+            param_total_importance.append(float(np.mean(box_means)))
+            param_total_sem.append(float(np.std(box_means, ddof=1) / np.sqrt(n_boxes)))
         else:
             param_total_importance.append(alpha_avg_abs_grad)
-            param_total_std.append(alpha_std_abs_grad)
+            param_total_sem.append(alpha_sem_abs_grad)
         labels_for_bar.append(PARAM_LABELS[param])
 
     sorted_idx = np.argsort(param_total_importance)[::-1]
     sorted_vals = [param_total_importance[i] for i in sorted_idx]
-    sorted_errs = [param_total_std[i] for i in sorted_idx]
+    sorted_errs = [param_total_sem[i] for i in sorted_idx]
     sorted_labels = [labels_for_bar[i] for i in sorted_idx]
 
     ax.barh(range(len(PARAM_NAMES)), sorted_vals, xerr=sorted_errs,
@@ -327,7 +341,7 @@ def run_gradient_analysis(model: tf.keras.Model, save_dir: str):
             error_kw={'linewidth': 1.0, 'color': 'black'})
     ax.set_yticks(range(len(PARAM_NAMES)))
     ax.set_yticklabels(sorted_labels, fontsize=18)
-    ax.set_xlabel(r'Mean |Gradient| $\pm 1\sigma$',
+    ax.set_xlabel(r'Mean |Gradient| $\pm 1\,\mathrm{SEM}$',
                   fontsize=16)
     ax.grid(axis='x', alpha=0.3)
     ax.invert_yaxis()
@@ -335,17 +349,17 @@ def run_gradient_analysis(model: tf.keras.Model, save_dir: str):
     path = os.path.join(save_dir, "gradient_parameter_importance.png")
     plt.savefig(path, dpi=300, bbox_inches='tight')
     print(f"  ✓ Saved: {path}")
-    plt.show()
+    plt.close(fig)
 
     # ---- Print Summary ----
     print(f"\n{'='*70}")
-    print(f"GRADIENT SUMMARY — FULL DATASET ({n_samples} samples)")
+    print(f"GRADIENT SUMMARY — FULL DATASET ({n_samples} samples, {n_boxes} boxes)")
     print(f"{'='*70}")
-    print(f"  {'Parameter':<25} {'Mean |Grad|':<15} {'± 1σ':<15} {'Rank'}")
+    print(f"  {'Parameter':<25} {'Mean |Grad|':<15} {'± 1 SEM (box)':<15} {'Rank'}")
     print(f"  {'-'*65}")
     for rank, i in enumerate(sorted_idx):
         print(f"  {PARAM_NAMES[i]:<25} {param_total_importance[i]:<15.6f} "
-              f"±{param_total_std[i]:<14.6f} #{rank+1}")
+              f"±{param_total_sem[i]:<14.6f} #{rank+1}")
     print(f"{'='*70}\n")
 
 
@@ -378,7 +392,7 @@ def run_shap_full_dataset(model: tf.keras.Model, save_dir: str,
     print("="*70)
 
     print("\nLoading full dataset for SHAP...")
-    features, targets, chain_lengths = load_all_data()
+    features, targets, chain_lengths, _ = load_all_data()
     n_total = len(features)
 
     bg_idx = np.random.choice(n_total, min(n_background, n_total), replace=False)
@@ -476,15 +490,15 @@ if __name__ == "__main__":
     model.summary()
 
     print("\n" + "#"*70)
-    print("# 1. GRADIENT ANALYSIS — FULL DATASET (±1σ)")
+    print("# 1. GRADIENT ANALYSIS — FULL DATASET (±1 SEM, simulation-box level)")
     print("#"*70)
-    run_gradient_analysis(model, save_dir="plots/gradient_results")
+    run_gradient_analysis(model, save_dir="analysis/plots/gradient_results")
 
     print("\n" + "#"*70)
     print("# 2. SHAP ANALYSIS — FULL DATASET (MASKED)")
     print("#"*70)
     run_shap_full_dataset(
-        model, save_dir="plots/shap_results",
+        model, save_dir="analysis/plots/shap_results",
         n_background=100,
         n_explain=300,
         nsamples_kernel=200
@@ -494,6 +508,6 @@ if __name__ == "__main__":
     print("ALL ANALYSES COMPLETE")
     print("="*70)
     print("\nOutput files:")
-    print("  Gradient plots & summary:  plots/gradient_results/")
-    print("  SHAP plots & raw data:     plots/shap_results/")
+    print("  Gradient plots & summary:  analysis/plots/gradient_results/")
+    print("  SHAP plots & raw data:     analysis/plots/shap_results/")
     print("="*70)

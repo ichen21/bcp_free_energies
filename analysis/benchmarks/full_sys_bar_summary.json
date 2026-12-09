@@ -1,0 +1,55 @@
+{
+  "dens3_A9B9": {
+    "max_abs_diff_full_vs_per_chain": 0.00575574874322804,
+    "mean_abs_diff_full_vs_per_chain": 0.002956330037473708,
+    "chiN40_full_sys_BAR_per_chain": 5.458781671411851,
+    "chiN40_full_sys_BAR_std": 0.003965103129672759,
+    "chiN40_stored_per_chain_BAR": 5.457890954609675,
+    "chiN40_per_chain_stat_unc": 0.025594348508554594,
+    "mean_per_chain_stat_unc": 0.019297930940754722
+  },
+  "dens3_A14B4": {
+    "max_abs_diff_full_vs_per_chain": 0.0028895037994329797,
+    "mean_abs_diff_full_vs_per_chain": 0.0016251569989181767,
+    "chiN40_full_sys_BAR_per_chain": 5.109856938432861,
+    "chiN40_full_sys_BAR_std": 0.0018089585403429887,
+    "chiN40_stored_per_chain_BAR": 5.108088256413903,
+    "chiN40_per_chain_stat_unc": 0.02198261435487902,
+    "mean_per_chain_stat_unc": 0.015767320828573485
+  },
+  "dens5_A9B9": {
+    "max_abs_diff_full_vs_per_chain": 0.004129184092425575,
+    "mean_abs_diff_full_vs_per_chain": 0.000759626242123809,
+    "chiN40_full_sys_BAR_per_chain": 5.5588131481980705,
+    "chiN40_full_sys_BAR_std": 0.002148705195512305,
+    "chiN40_stored_per_chain_BAR": 5.5595439150137524,
+    "chiN40_per_chain_stat_unc": 0.02259180950243157,
+    "mean_per_chain_stat_unc": 0.016103533699393376
+  },
+  "dens5_A14B4": {
+    "max_abs_diff_full_vs_per_chain": 0.003787330760295138,
+    "mean_abs_diff_full_vs_per_chain": 0.0013977551120682088,
+    "chiN40_full_sys_BAR_per_chain": 5.178443820269793,
+    "chiN40_full_sys_BAR_std": 0.0019273470530986685,
+    "chiN40_stored_per_chain_BAR": 5.177774961803119,
+    "chiN40_per_chain_stat_unc": 0.018589143246466565,
+    "mean_per_chain_stat_unc": 0.01237540580382444
+  },
+  "fig10_endpoints_rho3_chiN30": {
+    "1000A10B10": {
+      "mean_dF": 4.952487852852881,
+      "std_dF": 0.032643576718100115,
+      "n_samples": 1000
+    },
+    "1000A13B7": {
+      "mean_dF": 4.92439713579738,
+      "std_dF": 0.03326097569178052,
+      "n_samples": 1000
+    },
+    "1000A15B5": {
+      "mean_dF": 4.67516265770137,
+      "std_dF": 0.02895202960414448,
+      "n_samples": 1000
+    }
+  }
+}
